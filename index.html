@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Endless Scenes</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="container">
+        <canvas id="canvas"></canvas>
+        <div id="grain-overlay"></div>
+        
+        <div id="controls-hint">
+            <div class="hint-content">
+                <span class="key">↑↓</span> speed
+                <span class="separator">·</span>
+                <span class="key">←→</span> move
+            </div>
+        </div>
+        
+        <div id="settings-toggle" aria-label="Settings">⚙</div>
+        
+        <div id="settings-panel" class="hidden">
+            <h3>Settings</h3>
+            <label>
+                <span>Scene</span>
+                <select id="scene-select">
+                    <option value="bridge">Endless Bridge</option>
+                    <option value="cliff">Cliff's Edge</option>
+                </select>
+            </label>
+            <label>
+                <span>Day/Night Cycle (seconds)</span>
+                <input type="range" id="cycle-speed" min="10" max="180" value="60">
+                <span id="cycle-value">60s</span>
+            </label>
+            <label>
+                <span>Audio Volume</span>
+                <input type="range" id="volume" min="0" max="100" value="50">
+                <span id="volume-value">50%</span>
+            </label>
+            <button id="close-settings">Close</button>
+        </div>
+        
+        <div id="start-screen">
+            <h1>Endless Scenes</h1>
+            <p>charcoal daydreams</p>
+            <div class="scene-picker">
+                <button class="scene-btn active" data-scene="bridge">
+                    <span class="scene-icon">🌉</span>
+                    <span class="scene-name">Endless Bridge</span>
+                </button>
+                <button class="scene-btn" data-scene="cliff">
+                    <span class="scene-icon">🌊</span>
+                    <span class="scene-name">Cliff's Edge</span>
+                </button>
+            </div>
+            <button id="start-btn">Begin Journey</button>
+            <div class="start-hint">
+                <p>Use arrow keys or touch to control</p>
+            </div>
+        </div>
+
+        <audio id="bg-audio" loop>
+            <source src="The winner takes it all - Rachael Nicole.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script src="script.js?v=13"></script>
+</body>
+</html>
